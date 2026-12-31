@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyek Aljabar Linear - Sherin Agustina Ikhlas</title>
+  <!-- Font Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <!-- 1: Menu awal -->
+  <section id="menu-screen">
+    <div class="topbar">
+      <p class="badge">Proyek Akhir Aljabar Linear</p>
+      <span class="owner-tag">Sherin Agustina Ikhlas - 140810250019</span>
+    </div>
+    <h1>Operasi Aljabar Linear</h1>
+    <p class="subtitle">Program untuk melakukan reduksi matriks hingga Matriks Eselon Baris Tereduksi (MEBT), menentukan determinan suatu matriks, invers suatu matriks dan solusi dari suatu Sistem Persamaan Linear</p>
+
+    <div class="menu-list">
+      <button class="menu-item" onclick="bukaFitur('mebt')">
+        <span class="menu-num">1</span>
+        <span class="menu-text">
+          <strong>Reduksi Matriks</strong>
+        </span>
+        <span class="menu-arrow">&rarr;</span>
+      </button>
+
+      <button class="menu-item" onclick="bukaFitur('det')">
+        <span class="menu-num">2</span>
+        <span class="menu-text">
+          <strong>Determinan Matriks</strong>
+        </span>
+        <span class="menu-arrow">&rarr;</span>
+      </button>
+
+      <button class="menu-item" onclick="bukaFitur('inv')">
+        <span class="menu-num">3</span>
+        <span class="menu-text">
+          <strong>Invers Matriks</strong>
+        </span>
+        <span class="menu-arrow">&rarr;</span>
+      </button>
+
+      <button class="menu-item" onclick="bukaFitur('spl')">
+        <span class="menu-num">4</span>
+        <span class="menu-text">
+          <strong>Sistem Persamaan Linear (SPL)</strong>
+        </span>
+        <span class="menu-arrow">&rarr;</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 2: Halaman proses saat salah satu fitur dibuka -->
+  <section id="workspace-screen" style="display: none;">
+    <div class="topbar">
+      <button class="btn-back" onclick="kembaliKeMenu()">&larr; Kembali ke Menu</button>
+      <span class="owner-tag">Sherin Agustina Ikhlas - 140810250019</span>
+    </div>
+
+    <h2 id="fitur-judul">Reduksi Matriks</h2>
+    <p class="subtitle" id="fitur-desc">Mengubah matriks menjadi bentuk matriks eselon baris tereduksi.</p>
+
+    <!-- Pengaturan ukuran baris dan kolom matriks -->
+    <div class="controls">
+      <label for="rows">Baris:</label>
+      <select id="rows" onchange="bangunGrid()"></select>
+
+      <label for="cols" id="cols-label">Kolom:</label>
+      <select id="cols" onchange="bangunGrid()"></select>
+    </div>
+    <div class="matrix-scroll" id="matrix-container"></div>
+
+    <!-- Button -->
+    <div class="actions">
+      <button class="btn-primary" onclick="hitung()">Hitung Hasil</button>
+      <button class="btn-secondary" onclick="isiContoh()">Contoh Soal</button>
+      <button class="btn-secondary" onclick="resetGrid()">Reset</button>
+    </div>
+
+    <!-- Tempat output langkah OBE dan hasil akhir -->
+    <div class="result-box" id="result-box"></div>
+  </section>
+</div>
+
+<script src="math.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
